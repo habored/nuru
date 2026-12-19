@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  {% assign desc = site.data.descriptions[page.url] | default: site.description %}
+  <meta name="description" content="{{ desc | escape }}">
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="./styles.css">
+  {% if page.page_css %}
+  <link rel="stylesheet" href="./{{ page.page_css | escape }}">
+  {% endif %}
+  <script src="./site.js" defer></script>
+  <script src="./app.js" defer></script>
+  <style>
+    body[data-page-ready] #page-loading { display: none; }
+  </style>
+  <noscript>
+    <style>#page-loading { display: none; }</style>
+  </noscript>
+</head>
+<body id="top">
+  <p id="page-loading" role="status">Chargement de la page…</p>
+  <header>
+    <a class="internal" id="home" href="./" aria-label="Retour à la page d'accueil">
+      <img class="iconify-icon" alt="Accueil" src="https://api.iconify.design/arcticons/homepro-homecard.svg?width=1.25em&amp;height=1.25em&amp;color=%23404040" referrerpolicy="no-referrer" decoding="async">
+    </a>
+    <section>
+      <h2 class="title">Confidentialité</h2>
+      Les recherches envoient les filtres de territoire et de besoin à des API publiques. GitHub Pages, ces API et Iconify peuvent aussi recevoir des données techniques, dont ton adresse IP.
+      <p>En savoir plus sur les <a class="internal" href="./legal.html">infos légales</a></p>
+    </section>
+    <section>
+      <h2 class="title">Important</h2>
+      <p>Si tu te sens en danger, si tu risques de te faire du mal ou si tu as besoin d'une intervention médicale immédiate :<br />
+      <strong>Appelle le SAMU au 15 ou le 112.</strong>
+    </section>
+  </header>
+  {{ content }}
+  <a href="#top" class="back-to-top internal rot170" aria-label="Retourner en haut de la page">
+    <img alt="" aria-hidden="true" disabled src="https://api.iconify.design/arcticons/emoji-rightwards-arrow.svg?width=1.25em&amp;height=1.25em&amp;color=%23404040" referrerpolicy="no-referrer" decoding="async">
+  </a>
+  <footer>
+    <a class="internal" href="./legal.html">Infos légales</a>
+    <a class="internal" href="./pourquoi_ce_site.html">Pourquoi ce site ?</a>
+    <a class="internal" href="./site_map.html">Plan du site</a>
+    <a class="internal" href="./">Retour à la page d'accueil</a>
+  </footer>
+</body>
+</html>

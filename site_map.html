@@ -1,0 +1,15 @@
+---
+layout: base
+title: "Plan du site"
+---
+<main>
+  <h1>Plan du site</h1>
+  <p>Liste de toutes les pages du site.</p>
+  <ul>
+    {% for p in site.pages %}
+      {% unless p.url == "/site_map.html" %}
+      <li><a class="internal" href=".{{ p.url }}">{{ p.title | escape }}</a></li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+</main>

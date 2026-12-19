@@ -1,0 +1,82 @@
+name: Contrôle qualité partiel du site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Installer Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - name: Installer Jekyll
+        run: gem install jekyll --no-document
+
+      - name: Construire le site
+        run: jekyll build --destination _site
+
+      - name: Vérifier les liens internes
+        id: internal_links
+        run: |
+          set +e
+          python scripts/check_links.py --check-internal > internal-link-report.txt 2>&1
+          exit_code=$?
+          cat internal-link-report.txt
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+
+      - name: Tester les liens externes
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        id: external_links
+        run: |
+          set +e
+          python scripts/check_links.py --check-external > external-link-report.txt 2>&1
+          exit_code=$?
+          cat external-link-report.txt
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+
+      - name: Vérifications qualité
+        id: quality
+        run: |
+          set +e
+          python scripts/main_checker.py --no-links > quality-report.txt 2>&1
+          exit_code=$?
+          cat quality-report.txt
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+
+      - name: Envoyer le rapport par courriel
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          INTERNAL_LINKS_EXIT_CODE: ${{ steps.internal_links.outputs.exit_code }}
+          EXTERNAL_LINKS_EXIT_CODE: ${{ steps.external_links.outputs.exit_code }}
+          QUALITY_EXIT_CODE: ${{ steps.quality.outputs.exit_code }}
+          REPORT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/send_email_report.py
+
+      - name: Faire échouer le workflow si un contrôle échoue
+        if: always() && (steps.internal_links.outputs.exit_code != '0' || (steps.external_links.outcome != 'skipped' && steps.external_links.outputs.exit_code != '0') || steps.quality.outputs.exit_code != '0')
+        run: exit 1

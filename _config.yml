@@ -1,0 +1,7 @@
+url: "https://habored.github.io"
+baseurl: "/nuru"
+description: "Site indépendant destiné aux étudiants ayant quitté Mayotte : écoute, aides près de chez vous, droits et ressources pour comprendre ce que vous vivez."
+exclude:
+  - .CONCEPTION
+  - scripts
+  - scripts/**

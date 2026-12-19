@@ -1,0 +1,81 @@
+---
+layout: base
+title: "Trouver de l'aide près de chez moi"
+---
+<main id="asso-search">
+  <h1>Trouver de l'aide près de chez moi</h1>
+  <p>Besoin d'aide tout de suite ? <a href="./besoin_daide_immediate.html" class="internal">Services d'écoute et d'urgence</a></p>
+  <p class="instructions" id="form-instructions">Le registre national des associations (RNA) recense des associations à partir de leurs déclarations ; il ne valide ni leurs qualifications, ni leurs méthodes, ni la qualité de leurs prestations. La présence d'une structure dans les résultats n'est pas une recommandation. En situation de vulnérabilité, reste vigilant face aux promesses de guérison, aux pressions financières ou aux conseils d'interrompre un suivi ou un traitement. Pour une question de santé, demande conseil à un professionnel qualifié.</p>
+  <section>
+    <form id="search-form" aria-describedby="form-instructions">
+      <div id="questions-step">
+        <div>
+          <label for="department">Département *</label>
+          <select id="department" name="department" required disabled>
+            <option value="">Chargement des départements…</option>
+          </select>
+        </div>
+        <div>
+          <label id="commune-label">Ville</label>
+          <select id="commune" name="commune" class="visually-hidden" aria-labelledby="commune-label" aria-describedby="commune-status"></select>
+          <p id="commune-status">Choisis un département pour charger les villes.</p>
+        </div>
+        <div>
+          <label for="need">Quel type d'aide recherches-tu ?</label>
+          <select id="need" name="need">
+            <option value="other">Toutes les associations</option>
+            <option value="psychological">Souffrance psychologique</option>
+            <option value="social">Difficultés sociales</option>
+            <option value="university">Difficultés scolaires</option>
+            <option value="discrimination">Lutte contre le racisme et les discriminations</option>
+            <option value="isolation">Isolement</option>
+            <option value="student-life">Vie étudiante et associations ultramarines</option>
+            <option value="legal">Aide juridique</option>
+            <option value="urgent">Urgence</option>
+          </select>
+        </div>
+        <button type="submit" id="search-button" aria-label="Chercher" disabled>
+          <img alt="Chercher" src="https://api.iconify.design/arcticons/emoji-search.svg?width=1.25em&amp;height=1.25em&amp;color=%23404040" referrerpolicy="no-referrer" decoding="async">
+        </button>
+      </div>
+      <p id="message" role="status">Chargement des départements…</p>
+    </form>
+  </section>
+  <section id="urgent-help" tabindex="-1" hidden>
+    <h2>Pour une urgence, demande directement de l'aide à un professionnel</h2>
+    <p>En cas de danger immédiat ou d'urgence médicale : appelle le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</p>
+    <p>En cas de pensées suicidaires ou si tu as besoin d'en parler : appelle le <a href="tel:3114">3114</a>, 24 h/24 et 7 j/7.</p>
+    <a href="./besoin_daide_immediate.html" class="internal">Voir les autres services d'écoute</a>
+  </section>
+  <section id="asso-results">
+    <p id="result-count" role="status"></p>
+    <div id="results-list" class="buttons"></div>
+    <nav id="pagination" aria-label="Pages de résultats" hidden>
+      <button type="button" class="button rot180" id="previous-page" aria-label="Page précédente" disabled>
+        <img alt="&lt;--" src="https://api.iconify.design/arcticons/emoji-rightwards-arrow.svg?width=1.25em&amp;height=1.25em&amp;color=%23404040" referrerpolicy="no-referrer" decoding="async">
+      </button>
+        <span id="page-indicator"></span>
+      <button type="button" id="next-page" aria-label="Page suivante" disabled>
+        <img alt="--&gt;" src="https://api.iconify.design/arcticons/emoji-rightwards-arrow.svg?width=1.25em&amp;height=1.25em&amp;color=%23404040" referrerpolicy="no-referrer" decoding="async">
+      </button>
+      </nav>
+    <h2>Des aides où que tu sois</h2>
+    <div class="buttons" id="static-assos">
+      <div class="button asso-card">
+        <p><strong>Santé Psy Étudiant</strong> ·  <kbd>Dispositif public</kbd></p>
+        <p>Service public pour trouver un psychologue et consulter gratuitement.</p>
+        <a href="https://santepsy.etudiant.gouv.fr/" target="_blank" rel="noopener noreferrer">Trouver un psychologue</a>
+      </div>
+      <div class="button asso-card">
+        <p><strong>Nightline</strong> · Paris · 75009</p>
+        <p>Écoute entre étudiant·es par téléphone et tchat, partout en France.</p>
+          <a href="https://www.nightline.fr/ma-nightline" target="_blank" rel="noopener noreferrer">Accéder au service d'écoute</a>
+        </div>
+        <div class="button asso-card">
+          <p><strong>Réseau Lahiki</strong> · Sada · 97640</p>
+          <p>accompagner et soutenir dans la poursuite d'etudes superieurs et des formations qualifiantes, accompagner et soutenir dans linsertion sociale et professionnelle, accompagner et soutenir dans les demarches dinstallation et dintegration  mettre en place et ou soutenir des initiative…</p>
+          <a href="https://www.reseaulahiki.org" target="_blank" rel="noopener noreferrer">Accéder au site web de l'association</a>
+        </div>
+      </div>
+  </section>
+</main>
